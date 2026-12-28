@@ -1,1 +1,455 @@
+# Pilot Plan and Success Measures
 
+## 1. Pilot question
+
+Does an automated reader of public documents surface real, service-line-relevant TA opportunities in state child welfare earlier and more completely than our current manual process, and is it useful enough to continue?
+
+## 2. Scope
+
+| Dimension | Pilot scope |
+|---|---|
+| Domain | State child welfare |
+| States | 8 |
+| Duration | 13 weeks: 5 to build, 8 to operate |
+| Hosting | New AWS account; see `03_architecture.md` |
+| Service lines scored | Data, analytics and CQI; CCWIS and IT modernization; workforce and practice; Family First and prevention |
+| Users | 3 to 8 named staff, including 2 SME reviewers |
+| Sources, wave 1 (first part of build) | CFSP and APSRs, CFSR Round 4 final reports and statewide assessments, PIPs including A Home for Every Child plans, Title IV-E prevention plans, federal CCWIS status material |
+| Sources, wave 2 (end of build) | State procurement portal, legislature (hearings, audits), agency job postings, agency press releases and news, for each pilot state. Procurement and legislature come first if time is short |
+| Out of scope | Social media scraping, any non-public data, outreach automation, states beyond the 8 |
+
+### State selection
+
+Criteria:
+
+1. **Mix of relationship depth.** Some states we know well (to check the system against what we already know) and some we do not (to test whether it finds what we would have missed).
+2. **Recent federal activity.** A CFSR Round 4 final report or an approved improvement plan in the last 18 months.
+3. **Document availability.** The state posts its plans and reports openly.
+4. **Variation.** State- and county-administered systems; different CCWIS stages.
+
+Proposed slate. These eight were chosen only because the November 2026 research turned up current public documents for each; they reflect no business judgment and should be checked against the criteria before use.
+
+| State | Why it is a useful test |
+|---|---|
+| Kansas | First state with an approved A Home for Every Child plan (March 2026) |
+| Minnesota | County-administered; improvement plan approved September 2026; public PIP hub |
+| Oklahoma | First state to join A Home for Every Child |
+| New Mexico | CCWIS project under legislative scrutiny in 2026 |
+| Virginia | CFSR Round 4 review ran October 2025 to March 2026; final report posted |
+| Maryland | 2027 APSR posted; example of the shorter APSR format |
+| Oregon | Publishes detailed periodic child welfare progress reports |
+| New Jersey | Publishes CFSR Round 4 briefs and has a long-standing quality assurance system |
+
+## 3. Baseline (before the system runs)
+
+Collected before week 1 and again by tracking through the pilot. This is what makes the timeliness and efficiency measures meaningful.
+
+| Baseline item | Method |
+|---|---|
+| Sources currently read and hours per week spent | Structured interview with [[CHAMPION]] and up to two others |
+| Opportunities identified in the pilot states in the prior 6 months | Retrospective list from those staff, with the date each was noticed and how |
+| Typical lag from a document's publication to our awareness | For each retrospective item, find the earliest public document that stated the need and compare dates |
+| Time to prepare a state briefing | Timed on two real examples |
+| Manual log during the pilot | The same staff note any opportunity they find through usual channels in the pilot states, with date. This is the comparison set for coverage and timeliness. |
+
+## 4. Measures and targets
+
+Targets are proposed starting points, not benchmarks from elsewhere.
+
+| Measure | Definition | Target | Source of data |
+|---|---|---|---|
+| **Relevance** | Share of digest leads reviewers mark "useful" | 50% or higher averaged over the final four operating weeks | Review screen |
+| **Coverage (recall)** | Share of opportunities on the manual log and retrospective list for pilot states that the system also surfaced | 70% or higher | Manual log vs. lead records |
+| **Net new** | Useful leads the manual process did not find | At least 10 over 8 weeks | Reviewer mark "new to us" |
+| **Timeliness** | Median days from source publication to appearance in a digest; and comparison with manual discovery date where both exist | 7 days or less for continuously collected sources; earlier than manual in most paired cases | Timestamps |
+| **Efficiency** | Reviewer minutes per useful lead, versus baseline hours per opportunity | Lower than baseline | Review screen timing, baseline interview |
+| **Briefing time** | Minutes to produce a cited state briefing | At least 50% below baseline | Timed trials |
+| **Extraction quality** | Precision and recall against the hand-labeled gold set | 80% precision, 70% recall | Evaluation harness |
+| **Citation integrity** | Share of leads whose quoted evidence matches the source | 100% (enforced) | Automated check |
+| **Use** | Active users per week; repository queries; leads entered into the pursuit process | 3 or more users; 2 or more leads pursued | Logs, reviewer notes |
+| **Build effort** | Actual build hours against plan | Reported against the 60 hours planned | Time log |
+| **Portability** | Hours to stand up a skeleton second domain pack | 12 or fewer, the builder's time in week 12 | Time log, week 12 |
+
+### Notes on measurement
+
+- **Small numbers.** Eight states over eight weeks will produce tens of reviewed leads per week, not thousands. Results will be reported as counts with plain ranges and read as direction, not proof.
+- **Week-to-week variation.** Weekly relevance will be plotted on a run chart with a center line. A single good or bad week is not a trend; the read-out will look for sustained shifts after known changes to prompts or scoring.
+- **Reviewer agreement.** Both reviewers rate the same leads for the first two operating weeks to check that "useful" means the same thing to each. If agreement is poor, the definition is tightened before the measure is trusted.
+- **Backfill is not timeliness.** Leads from documents published before the pilot count toward relevance and coverage only.
+- **The manual process may change** because people know they are being compared. The retrospective list partly offsets this.
+
+## 5. Schedule
+
+Weeks are numbered so the plan can start at any time.
+
+### Before week 1
+
+| Step | Activity |
+|---|---|
+| 1 | Sponsor and reviewers named; AWS account, Bedrock access, and security review requested |
+| 2 | States confirmed; collection rules reviewed by counsel |
+| 3 | Baseline interviews and retrospective list |
+| 4 | Environment access in place |
+
+### Weeks 1 to 13
+
+| Week | Activity |
+|---|---|
+| 1 | Environment, schema, federal source registry |
+| 2 | Federal collectors, backfill, gold-set labeling with SMEs |
+| 3 | Triage and extraction tuned on gold set; model decision gate |
+| 4 | Dedupe, scoring, internal dry-run digest |
+| 5 | Review screen, search, state-level collectors |
+| 6 to 7 | Operation begins; both reviewers rate all leads (agreement check) |
+| 8 to 11 | Weekly digests; tuning from feedback; briefing-time trials |
+| 12 | Second-pack portability exercise, alongside the weekly digest |
+| 13 | Final measures, read-out drafted |
+| After | Go, adjust, or stop review with the sponsor |
+
+## 6. Roles
+
+| Role | Person | Time |
+|---|---|---|
+| Builder and pilot lead | Ben | About 12 hours per week, plus about 40 hours of preparation |
+| Sponsor and baseline source | [[CHAMPION]] | About 8 hours total |
+| SME reviewers | [[REVIEWERS]] | About 1 hour per week each during operation, plus gold-set labeling and baseline |
+
+Skill sets for each role are in `06_staffing.md`.
+
+## 7. Decision criteria at the end
+
+| Outcome | Condition | Next step |
+|---|---|---|
+| **Go** | Relevance and coverage targets met, at least 10 net-new useful leads, reviewers want to keep using it | Expand states; begin phase 2 in `07_roadmap.md` |
+| **Adjust** | Search and briefing are valued but the lead feed is noisy, or the reverse | Continue the part that works; redesign or drop the other |
+| **Stop** | Relevance under 25% after tuning, or few net-new leads, or reviewers do not use it | Close out; publish what was learned; keep the document repository if staff find it useful |
+
+## 8. Pilot risks
+
+| Risk | Likelihood | Response |
+|---|---|---|
+| Reviewer time not protected | Medium | Digest capped at 15 leads; review designed for 30 minutes; sponsor commitment up front |
+| Build takes longer than five weeks | High | Federal sources first; state-level collectors are the buffer; build hours tracked weekly |
+| AWS account or Bedrock access is slow to approve | Medium | Request both before anything else; week 1 waits for access |
+| Builder availability | Medium | Scope ordered so federal sources alone give a valid test if state collectors slip |
+| Federal document formats change again | Medium | Source mix spread across five types; registry updated without code changes |
+| Too few manual opportunities to compare against | Medium | Retrospective list extends the comparison set back 6 months |
+| Available models extract less accurately than assumed | Medium | Gold-set gate before any lead reaches a reviewer; larger model tier available |
+
+
+
+# Staffing Prediction
+
+*Revision 5, December 28, 2026. Predicts the people, skill sets, and hours needed for the pilot and for each later phase. Cost is out of scope.*
+
+All hours are planning estimates, not measurements. The pilot figures are the firmest. Later phases are indicative and should be redone with the pilot's actual hours.
+
+## 1. Pilot summary
+
+| Role | Hours | When |
+|---|---|---|
+| Builder and pilot lead (1) | 196 | About 40 before week 1, then 12 per week for 13 weeks |
+| SME reviewers (2) | 32 | Baseline, gold set in week 2, then 1 hour each per week in weeks 6 to 13 |
+| Sponsor (1) | 8 | Baseline interview, mid-point check, read-out |
+| **Total** | **236** | |
+
+Not estimated: short reviews by security, legal, and IT.
+
+## 2. Skill sets the builder role needs
+
+One person can fill this role, but it covers six skill sets. The hour split is a prediction of where the time goes.
+
+| Skill set | Hours | What the work is | What good looks like |
+|---|---|---|---|
+| **Data engineering** | 56 | Collectors, PDF and HTML parsing, database schema, deduplication, scheduling, fixing collectors when sites change | Strong Python and SQL; has run a scheduled pipeline in production; knows web collection etiquette |
+| **Language model and retrieval engineering** | 44 | Triage and extraction prompts, structured output, quote checking, embeddings, hybrid search with citations | Has built an extraction or retrieval system; tests prompts against labeled data rather than by eye |
+| **Cloud and platform engineering** | 36 | Account setup, access control, containers, infrastructure as code, logging, usage alerts | Working AWS knowledge; can pass a security review |
+| **Evaluation and measurement** | 32 | Baseline design, gold set, precision and recall, reviewer agreement, run charts, final read-out | Applied measurement or quality improvement background; treats small numbers with care |
+| **Pilot leadership** | 16 | Coordinating reviewers, tracking scope, reporting | Can hold scope and protect reviewer time |
+| **Interface development** | 12 | Review screen, search page, digest format | Basic Streamlit or similar; polish is not needed |
+| **Total** | **196** | | |
+
+## 3. Skill sets the other roles need
+
+| Role | Skill set | Why it cannot be skipped |
+|---|---|---|
+| SME reviewers | State child welfare practice and policy. Between them: CFSR and improvement plans, CCWIS and data, workforce, Family First and prevention | They define what a real need looks like. Their labels and ratings are the basis for every quality measure |
+| Sponsor | TA strategy and state relationships; knows the current manual process first-hand | Supplies the baseline and decides what use of a lead is appropriate |
+| Security reviewer | Cloud security review | Approves a new account and outbound collection |
+| Legal reviewer | Web collection terms, copyright | Reviews the collection rules before the first collector runs |
+
+## 4. Where the staffing is most at risk
+
+1. **The build is tight.** Five weeks at 12 hours is 60 hours for the whole system. That assumes an AI coding assistant and a builder already comfortable with most of the skills above. Without an assistant, plan about 120 build hours, which brings the pilot to 18 weeks and about 296 hours. Someone learning AWS or retrieval on the job should also expect to need more.
+2. **The six skill sets rarely sit in one person.** Strong data engineers often have less experience with cloud security or with evaluating language models. Judge a candidate builder on data engineering and evaluation first; those are the hardest to patch late.
+3. **Reviewers are a small number of hours and a large dependency.** If their time is not protected, the pilot cannot be measured.
+4. **One operator is a single point of failure.** A second administrator is needed from the start, even if that person does little.
+
+### If a second person is available
+
+| Add | Hours moved from the builder | Benefit |
+|---|---|---|
+| Cloud engineer, part-time | About 30 | Best first addition: removes account setup and security work from the critical path and provides the second administrator |
+| Analyst for evaluation | About 25 | Separates the person who builds the system from the person who scores it, which makes the results more credible |
+
+## 5. Prediction for later phases
+
+Hours per week once each phase is under way. Confidence is low, and falls with each phase.
+
+| Role and skill set | Phase 2: national child welfare | Phase 3: second domain | Phase 4: platform |
+|---|---|---|---|
+| Data engineering | 10 to 14 | 14 to 20 | 20 to 40 |
+| Language model and evaluation | 4 to 6 | 6 to 10 | 10 to 20 |
+| Cloud and security engineering | 2 to 4 | 2 to 4 | 10 to 20 |
+| Interface development | 1 to 2 | 1 to 2 | 10 to 20 |
+| Product or program lead | 2 to 4 | 4 to 6 | 10 to 20 |
+| Child welfare SMEs | 4 (one per service line) | 4 | 4 |
+| Second-domain SMEs | none | 4 to 6 | 2 to 4 per domain |
+| **Approximate total, one added domain** | **23 to 34** | **35 to 52** | **66 to 128** |
+| **Shape of the team** | One engineer part-time, a trained second operator, SMEs | One to two engineers, a lead for each domain | A small standing team |
+
+**What drives the growth**
+
+- **Number of websites, not number of states.** Federal documents cover every state through a few stable channels. Each state's own sites are separate maintenance work.
+- **Number of domains.** Each needs its own SMEs. Engineers cannot write a domain pack alone.
+- **Sensitivity of data.** Security and privacy work rises sharply if internal or regulated data is ever added.
+
+**Skill sets that appear only later:** user support and training (phase 2), domain pack authoring by program staff (phase 3), and privacy, records management, and product design (phase 4).
+
+## 6. How to improve this prediction
+
+Log pilot hours against the six skill sets in section 2. At the end of the pilot, replace the later-phase ranges with figures scaled from actual hours. The week 12 exercise, which stands up a skeleton second domain, gives the first real evidence for phase 3.
+
+
+
+# Expansion Roadmap
+
+Each phase proceeds only if the one before it meets its exit criteria. Lengths are estimates and start whenever the pilot does. Predicted staffing and skill sets for each phase are in `06_staffing.md`.
+
+## Overview
+
+| Phase | Length | Scope | Decision at the end |
+|---|---|---|---|
+| 1. Pilot | 13 weeks | 8 states, child welfare, under 10 users | Go, adjust, or stop |
+| 2. National child welfare | About 5 months | Federal document types for all 52 jurisdictions; state-level sources for a priority tier | Adopt as a standing capability? |
+| 3. Second domain | About 4 months | One additional program area as a new pack, public data only | Is the platform claim real? |
+| 4. Platform | Ongoing | Self-service packs, stronger isolation tiers, possible internal data | Org-wide service, with governance |
+
+## Phase 1: Pilot
+
+See `05_pilot_plan_and_measures.md`.
+
+**Exit criteria:** relevance at or above 50%, coverage at or above 70%, at least 10 net-new useful leads, reviewers choose to continue.
+
+## Phase 2: National child welfare coverage
+
+**What changes**
+
+- Federal document collectors (CFSP/APSR, CFSR reports, improvement plans, IV-E prevention plans) extended to all 50 states, DC, and Puerto Rico. These arrive through a small number of stable channels, so coverage grows faster than maintenance.
+- State-level collectors (procurement, legislature, jobs, news) added in tiers, starting with states [[ORG]] most wants to grow in. Each state is its own maintenance commitment.
+- Monthly tracking of each state's foster-home-to-child ratio and improvement plan status where published, since that is now the federal organizing measure.
+- Digest personalized by service line lead.
+- Lead hand-off to whatever system BD uses to track pursuits (export first; integration only if volume justifies it).
+- A second person trained to operate the system.
+
+**Exit criteria**
+
+- Relevance holds at national scale.
+- Leads from the system appear in the pursuit pipeline every month.
+- Maintenance stays under an agreed weekly hour limit.
+- At least one engagement or proposal credited in part to a system lead.
+
+**Staffing shape:** one part-time engineer, a trained second operator, and one reviewer per service line.
+
+## Phase 3: Second domain
+
+**Candidates named in the STAR goal**
+
+| Domain | Public sources | What the pack would extract | Caution |
+|---|---|---|---|
+| Grants management | Grants.gov and SAM.gov notices, Federal Register, agency guidance, audit reports | Compliance findings, deadline and reporting changes, new requirements | Stays public-only unless a governance review approves internal grant records |
+| Federal survey programs | Federal Register and OMB information collection notices, agency methodology reports | Methodology changes, burden and response-rate issues, upcoming collections | Internal survey data may fall under the Privacy Act, CIPSEA, or data use agreements; public-only until reviewed |
+
+**How it is done**
+
+1. A program lead from the new domain sponsors it and names reviewers.
+2. A pack is written: sources, taxonomy, extraction instructions, scoring, gold set.
+3. The same pilot measures are applied on a shorter cycle.
+
+**Exit criteria**
+
+- Pack stood up within the effort predicted by the pilot's portability exercise.
+- No change to shared code beyond new collector plugins.
+- Relevance within reach of child welfare's after tuning.
+
+This phase is the test of the platform argument. If a second domain takes nearly as much effort as the first, the system is a good child welfare tool and should be run as that.
+
+## Phase 4: Platform
+
+Only if phases 2 and 3 succeed.
+
+- **Workspaces.** Organization, then workspace, then collection, then documents, each with its own access rules.
+- **Isolation tiers.**
+  1. Shared database with row-level separation, for public-data workspaces.
+  2. Separate schema and storage per workspace, for internal but non-regulated material.
+  3. Separate account or deployment with its own access controls and authorization review, in a FedRAMP-authorized environment, for regulated data. From AWS commercial, the direct route is AWS GovCloud.
+- **Pack authoring by program teams** with templates and a review step.
+- **Interface beyond the pilot tool** if user numbers outgrow it.
+- **Governance board** for new sources, new data types, and model changes.
+- **Possible external value.** A states-facing or client-facing version is conceivable; it raises separate questions of licensing, liability, and neutrality and is outside this proposal.
+
+## Dependencies and decision points
+
+| When | Decision | Owner |
+|---|---|---|
+| Before pilot | AI coding assistant allowed on the AWS account? | [[SECURITY CONTACT]] |
+| Before pilot | New AWS account and Bedrock access approved | [[SECURITY CONTACT]] |
+| Before pilot | Collection rules reviewed | Counsel |
+| Pilot week 3 | Model quality gate: continue, move up a tier, or change model family | Sponsor |
+| End of pilot | Go, adjust, or stop | Sponsor |
+| Before phase 2 | Second operator named; maintenance hour limit set | Sponsor |
+| Before phase 3 | Second domain and its sponsor chosen | Leadership |
+| Before any internal data | Full governance review; isolation tier selected | Security and privacy officers |
+
+## What would change this roadmap
+
+- **Federal reporting keeps shrinking.** If plans and reports carry less detail each year, state-level sources matter more and maintenance effort rises. The pilot's by-source results will show how exposed we are.
+- **A commercial product enters the gap.** If a vendor begins extracting needs from planning documents well, consider using it and keep only our scoring and repository.
+- **Models improve.** Extraction quality should move in our favor over time; packs and evaluation sets are the durable assets, and the design keeps the model swappable.
+- **The organization standardizes on another cloud.** A move to Azure Government would probably mean rewriting application code by hand (`03_architecture.md` section 4). The domain packs, gold set, and findings would carry over.
+- **Reviewers stop reviewing.** Without feedback the system does not improve. Usage is an exit criterion at every phase for that reason.
+
+
+
+
+
+# Research Notes and Sources
+
+Research conducted November 14, 2026. Each finding is paraphrased, linked, and given a confidence note. "Verify" means the item should be opened and confirmed before the proposal is used, usually because it came from a search excerpt, a secondary source, or a vendor.
+
+## 1. Federal child welfare context
+
+### A Home for Every Child and the CFSR improvement plan pilot
+
+| Finding | Source | Confidence |
+|---|---|---|
+| All 50 states, DC, and Puerto Rico had joined the initiative as of July 9, 2026; it targets the ratio of licensed foster homes to children in care | [ACF press release](https://acf.gov/50-states-join-home-every-child) | High |
+| ACF measures success by a one-to-one ratio; the 2025 national figure was 57 homes per 100 children | [ASPE cross-site findings, Oct 16, 2026](https://aspe.hhs.gov/sites/default/files/documents/f8eb0d3ed723e924c215f6df385c4954/Improving%20Home-to-Child%20Ratio%20-%20Cross-Site%20Findings.pdf) | High |
+| Technical Bulletin 14 was released December 19, 2025; pilot states report ratio data monthly and are not required to conduct labor-intensive case review | [ACF webinar slides, Jan 15, 2026](https://www.cfsrportal.acf.hhs.gov/document/download/XPqjgN); [NCWCIA presentation, May 2026](https://jordaninstituteforfamilies.org/wp-content/uploads/2026/06/NCWCIA-Wicked-Problems-Institute-May-2026.pdf) | High |
+| A $7 million Innovation Challenge runs October 2026 through September 2027 | [ACF press release, May 14, 2026](https://acf.gov/media/press/2026/acf-launches-7-million-innovation-challenge-help-achieve-home-every-child) | High |
+| Kansas was the first state with an approved plan (March 2026) | [Kansas Governor's Office](https://www.governor.ks.gov/Home/Components/News/News/966/55) | High |
+| Minnesota's improvement plan was approved September 24, 2026 | [Minnesota DCYF PIP hub](https://minnesotadcyf.us.engagementhq.com/child-and-family-services-review) | High |
+| An ACF brief analyzes 30 jurisdictions' new-style plans available as of September 4, 2026 against their predecessor plans, and reports that an assessment found traditional PIPs costly with little evidence of improved outcomes | [ACF, Compliance and Capacity](https://acf.gov/cb/policy-guidance/Compliance-Capacity) | Verify: page could not be opened; based on search excerpt only |
+| CFSR Round 4 is in its fourth year; many states opted into the pilot | [CFSR Update, May 2026](https://cfsrportal.acf.hhs.gov/document/download/wYxoPg) | Medium |
+
+**Implication.** The September design assumed traditional Round 4 PIPs as a primary source. Many states now have a different, shorter plan type centered on one ratio. The source registry and taxonomy must include foster home recruitment, retention, kinship, and entry reduction. These plans are new and public, which favors the project.
+
+### Federal TA providers
+
+| Finding | Source | Confidence |
+|---|---|---|
+| The Capacity Building Center for States closed September 29, 2024; NCWCIA began August 30, 2024 and is the Children's Bureau's current TA provider | [OMB information collection supporting statement](https://n.classweekly.com/icr/202508-0970-003/doc/161122201.pdf); [OMB memo, Feb 10, 2026](https://omb.report/icr/202607-0970-013/doc/171361201.pdf) | High |
+| NCWCIA assigns each jurisdiction a navigator and a data guide and describes its help as data-driven | [NCWCIA](https://ncwcia.childwelfare.gov) | High |
+| The Center for States previously handled roughly 100 tailored TA inquiries and 48 resource requests a year (used by ACF as a burden estimate) | [OMB supporting statement, April 2026](https://omb.report/icr/202606-0970-001/doc/original/169426401.docx) | Medium |
+| In April 2026 the Children's Bureau posted a five-year cooperative agreement for a Foster Parents Network Analytics Hub offering states analytics tools and intensive TA | [Opportunity listing](https://app.govly.com/public/opportunities/16470997) | Medium: aggregator listing; confirm on Grants.gov |
+
+**Note.** Older Center for States pages (capacity.childwelfare.gov) remain online and can mislead. Several still describe the Center in the present tense.
+
+### APSR and CFSP
+
+| Finding | Source | Confidence |
+|---|---|---|
+| The FY 2027 APSR, the second update to the 2025-2029 CFSP, was due June 30, 2026 | [ACF Program Instruction PI-26-03](https://acf.gov/cb/policy-guidance/pi-26-03) | High |
+| Maryland's 2027 APSR incorporates prior material by reference under the PI's definition of "critical updates" and includes a page limit justification letter | [Maryland FY 2027 APSR](https://dhs.maryland.gov/documents/Data%20and%20Reports/SSA/Annual%20Progress%20and%20Services%20Reports/2027%20APSR/Maryland-FY-2027-APSR-6.30.26.pdf) | Medium: inferred from one state's document; read PI-26-03 in full to confirm page limits |
+
+**Implication.** APSRs may now be thinner. Do not promise that APSRs alone will carry the lead feed.
+
+### CCWIS
+
+| Finding | Source | Confidence |
+|---|---|---|
+| Since 2016, 49 states and territories worked on 75 projects (41 new builds, 34 transitional); 23 are fully operational (30%); 8 closed without operating; 10% of new builds are operational; 15 states have declared no new build | [ACF/ASPE issue brief, June 2026 (mirror)](https://pubt.io/view/7ED6F21A94DCC20A627019D91884D933C6CB628E); [ASPE PDF, revised June 23, 2026](https://aspe.hhs.gov/sites/default/files/documents/bb20bd6bcf982dc431fe5d573b5c31d0/CCWIS%20Implementation%20Shows%20Minimal%20Progress%20-%206-23-2026.pdf) | High |
+| Claims since 2016 total about $2.28 billion | Same | High |
+| Barriers cited include governance, workforce capacity, leadership instability, and procurement delays of one to two years | Same | High |
+| ACF operates a Child Welfare Technology Incubator offering advisory, documentation review, readiness support, and risk scanning | [ACF Technology Incubator](https://acf.gov/cb/training-technical-assistance/state-tribal-info-systems/child-welfare-technology-incubator) | High |
+| The Children's Bureau issued an RFI on modular, interoperable child welfare technology | [ACF announcement](https://acf.gov/cb/press/news/child-welfare-systems-rfi) | High |
+| New Mexico's legislature reviewed its CCWIS project in August 2026 after delays and cost growth | [NM Legislative Finance Committee brief](https://www.nmlegis.gov/handouts/ALFC%20082526%20Item%203%20Child%20Welfare%20Information%20System%20Status.pdf) | High |
+
+The New Mexico brief is a good example of the document type this system is meant to find: a legislative fiscal analyst's public account of an agency's unresolved technology problem.
+
+### Family First and prevention
+
+| Finding | Source | Confidence |
+|---|---|---|
+| As of April 1, 2026, 47 states, DC, and Puerto Rico had approved Title IV-E prevention plans | [CRS In Focus IF10590](https://www.everycrsreport.com/files/2026-08-10_IF10590_0a7a328a26737feecbdcdcc5a6a91468a1023dfc.html) | Medium: read from a change-tracked version; confirm the count in the current text |
+| Agencies claiming IV-E prevention funds grew from 5 in FY2020 to 31 in FY2024, when more than 22,800 children were served | [CRS IF10590, May 2026 version](https://www.everycrsreport.com/files/2026-05-14_IF10590_8e65ba6f43ddbf48f3f93401213cbd6b04ad76ca.html) | High |
+| States continue to amend plans to add services (Nebraska, approved June 2, 2026) | [Nebraska DHHS](https://dhhs.ne.gov/Pages/DHHS-Updated-Family-First-Prevention-Services-Act-Plan-Approved.aspx) | High |
+| GAO reviewed Family First's congregate care provisions and state experiences | [GAO-26-107592](https://files.gao.gov/reports/GAO-26-107592/index.html) | Medium: skimmed only |
+
+## 2. Market
+
+| Finding | Source | Confidence |
+|---|---|---|
+| Civic IQ describes itself as reading agency documents (board minutes, budgets, strategic plans) for pre-solicitation buying signals across tens of thousands of state, local, and education agencies | [Civic IQ](https://civiciq.com/civic-iq-vs-govwin) | Medium: vendor's own claims; agency counts vary across its pages |
+
+**Assessment.** The pre-solicitation signal category has grown. Civic IQ is the closest analogue: it applies language models to public documents to find early signals. Its orientation is purchasing intent across all of state and local government. No product was found that reads child welfare planning and review documents for stated capability gaps and scores them against TA services. That absence was not exhaustively tested. Before using this proposal, request a Civic IQ demonstration or at least search its coverage for one pilot state's child welfare agency, so the build argument can say "we looked."
+
+The term "policy surveillance" is also an established research method (systematic tracking of laws and policies over time), used for example in a 2026 SSWR conference paper on Family First state plans: [abstract](https://sswr.confex.com/sswr/2026/webprogram/Paper61890.html). Useful if a reviewer asks about the name.
+
+## 3. Legal background on web collection
+
+| Finding | Source | Confidence |
+|---|---|---|
+| In *Meta v. Bright Data* (N.D. Cal., Jan 2024), the court granted summary judgment to Bright Data, finding Meta's terms did not bar logged-out collection of public data | [Farella Braun + Martel analysis](https://www.fbm.com/technology/publications/major-decision-affects-law-of-scraping-and-online-data-collection-meta-platforms-v-bright-data/); [MediaPost](https://www.mediapost.com/publications/article/392920/bright-data-didnt-violate-metas-terms-by-scrapin.html) | High |
+| In *hiQ v. LinkedIn*, public-page scraping was held unlikely to violate the CFAA, but a later ruling found hiQ breached LinkedIn's user agreement | [Capstone summary, Feb 2026](https://capstonedc.com/?p=53674) | Medium: secondary source |
+
+Not legal advice. Counsel should review `04_data_governance.md`.
+
+## 4. Hosting
+
+The design uses AWS. The Azure Government findings are kept as background on the alternative.
+
+### 4a. AWS
+
+| Finding | Source | Confidence |
+|---|---|---|
+| Batch inference is offered for select models | [AWS Bedrock](https://aws.amazon.com/bedrock/pricing/) | High |
+| Claude models are available on Bedrock in AWS GovCloud with FedRAMP High authorization, including recent Sonnet and Opus versions | [AWS GovCloud newsletter, July 2026](https://aws.amazon.com/govcloud-us/newsletter/newsletter-issue-05/); [Anthropic announcement](https://anthropic.com/news/claude-in-amazon-bedrock-fedramp-high) | High for availability; confirm specific model versions at build time |
+
+Model names change every few months; confirm current versions at build time.
+
+### 4b. Alternative considered: Azure Government
+
+| Finding | Source | Confidence |
+|---|---|---|
+| Azure OpenAI models in Azure Government: GPT-5.6 series (sol, terra, luna), GPT-5.1, GPT-4.1, GPT-4.1 mini, o3-mini, GPT-4o; embeddings `text-embedding-3-small` and `-large`; regions US Gov Virginia and US Gov Arizona | [Microsoft Learn: Foundry Models in Azure Government](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/azure-government?view=foundry-classic) | High |
+| Foundry in Azure Government supports Azure OpenAI models, document and vision tools, content filters, and prompt flow. Listed as unsupported: serverless endpoints, batch jobs, fine-tuning, Azure AI Agents, Azure OpenAI Evaluation | [Microsoft Learn: Foundry feature availability across clouds](https://learn.microsoft.com/en-us/azure/foundry/reference/region-support) | High |
+| Claude models are generally available in commercial Foundry (since June 29, 2026), with a US Data Zone option for Azure-hosted versions. The Claude documentation does not mention Azure Government | [Microsoft Learn: Claude models in Foundry](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models); [Azure blog](https://azure.microsoft.com/en-us/blog/claude-in-microsoft-foundry-is-now-generally-available/) | Medium: absence from two documentation pages, not an explicit statement. Confirm in the Government portal (ai.azure.us) |
+| o3-mini retires in Azure Government on November 19, 2026, replaced by gpt-5.6-terra; Government has its own retirement schedule | [i3solutions summary of Microsoft's schedule](https://i3solutions.com/answers/azure-government-o3-mini-retirement/) | Medium: secondary source |
+| Azure Government endpoints use `.us` domains (for example `openai.azure.us`) | [Microsoft Learn: Compare Azure Government and global Azure](https://learn.microsoft.com/en-us/azure/azure-government/compare-azure-government-global-azure) | High |
+| Azure Database for PostgreSQL flexible server is available in US Gov Virginia and Arizona, including burstable sizes | [Azure update, March 2022](https://mc.merill.net/message/AZ-general-availability-azure-database-for-postgresql-flexible-server-new-us-government-regions) | High for the service. **pgvector availability in the Gov regions not confirmed** |
+| Azure Container Apps appears in Microsoft's FedRAMP audit-scope listing, and a third-party tracker lists it in the US Gov regions | [Microsoft Learn: services in FedRAMP audit scope](https://learn.microsoft.com/en-us/azure/azure-government/compliance/azure-services-in-fedramp-auditscope); [Cloud Atlas](https://cloudatlas.pages.dev/services/azure-container-apps/) | Low to medium: could not confirm which cloud's table the listing belongs to, or that jobs are supported. Check products-by-region |
+| Azure Government is for US government entities, their solution providers, and contractors holding or processing government data; Microsoft validates eligibility | [Microsoft Azure Government](https://azure.microsoft.com/en-in/solutions/government) | High |
+| Commercial Azure US regions and Azure Government both hold FedRAMP High authorizations; Government adds US-only data residency and screened-personnel commitments | [Knox Systems overview](https://knoxsystems.com/resources/azure-government-cloud); [TechTarget comparison](https://techtarget.com/searchcloudcomputing/tip/Compare-Azure-Government-vs-commercial-cloud-offering) | Medium: secondary sources |
+| Azure OpenAI in Azure Government is approved within the FedRAMP High authorization; Microsoft states prompts and outputs are not used to train models | [Azure Government blog](https://devblogs.microsoft.com/azuregov/azure-openai-service-now-available-in-azure-gov-cloud/); [FedScoop](https://fedscoop.com/azure-openai-approved-for-use-on-sensitive-gov-systems/) | High |
+| Azure OpenAI abuse monitoring can store prompts and outputs for up to 30 days | [Microsoft Learn: data, privacy, and security](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy) | Medium: commercial documentation; Government terms not checked |
+
+**Open items if Azure Government is revisited**
+
+1. pgvector on the flexible server extension allow-list in US Gov Virginia.
+2. Container Apps jobs in US Gov Virginia.
+3. Whether Claude or any non-OpenAI model is deployable in the Government portal today.
+4. Abuse-monitoring and data-retention terms for Azure OpenAI in the Government cloud.
+5. [[ORG]]'s outbound network policy.
+
+## 5. Not yet researched
+
+1. Full text of PI-26-03 and Technical Bulletin 14 (read from summaries and slides only).
+2. Hands-on check of any commercial product's child welfare coverage.
+3. Per-state inventory of procurement, legislative, and job sites for the eight pilot states, with robots.txt and terms review.
+4. [[ORG]]'s process for opening a new AWS account, and current AWS account-setup requirements for Bedrock model access.
+5. The exact wording and scope of [[ORG]]'s policy on AI coding assistants: which environments it covers, and whether reviewed AI-assisted code or an approved tool is permitted.
+6. How much longer hand-written development takes than AI-assisted development for this kind of build. The doubling used in the plan is an assumption with no source.
+7. Published benchmarks for staffing a system like this. The hours and skill split in `06_staffing.md` are estimates with no source.
+8. Whether [[ORG]]'s CRM or pursuit tracker has an import path.
+9. Tribal child welfare programs, which have their own plans and TA center; excluded from the pilot.
